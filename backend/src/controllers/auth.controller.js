@@ -120,14 +120,14 @@ export async function onboard(req, res) {
       });
     }
 
-    const updatedUser = await User.findByIdAndUpdate(
-      userId,
-      {
-        ...req.body,
-        isOnboarded: true,
-      },
-      { new: true }
-    );
+      const updatedUser = await User.findByIdAndUpdate(
+        userId,
+        {
+          ...req.body,
+          isOnboarded: true,
+        },
+        { new: true }
+      );
 
     if (!updatedUser) return res.status(404).json({ message: "User not found" });
 

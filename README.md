@@ -5,7 +5,7 @@ Connectify is a fullstack, real-time communication platform that enables seamles
 ## ✨ Features
 
 - **💬 Real-time Messaging**: Instant chat with typing indicators and emoji reactions for dynamic conversations
-- **📹 Video Calling**: 1-on-1 and group video calls powered by WebRTC, with screen sharing and recording capabilities
+- **📹 Video Calling**: 1-on-1 and group video calls, with screen sharing and recording capabilities
 - **🔒 Secure Authentication**: JWT-based authentication with protected routes for robust security
 - **🎨 Customizable UI**: 32 unique themes for personalized user interfaces
 - **📱 Responsive Design**: Optimized for desktop, tablet, and mobile devices
