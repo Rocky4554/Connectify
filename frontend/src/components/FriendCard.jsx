@@ -1,7 +1,31 @@
 import { Link } from "react-router-dom";
 import { LANGUAGE_TO_FLAG } from "../constants";
 
+import { useSelector, useDispatch } from "react-redux";
+import { setSelectedChat, setChats } from "../store/userSlice";
+import { axiosInstance } from "../lib/axios";
+
 const FriendCard = ({ friend }) => {
+  const dispatch = useDispatch();
+  const { user, selectedChat, chats, notification } = useSelector(
+    (state) => state.user
+  );
+
+  const accessChat = async (userId) => {
+    console.log(userId);
+
+    try {
+      const { data } = await axiosInstance.post(`/chat`, { userId });
+
+      if (!chats.find((c) => c._id === data._id)) {
+        dispatch(setChats([data, ...chats]));
+      }
+      dispatch(setSelectedChat(data));
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
   return (
     <div className="card bg-base-200 hover:shadow-md transition-shadow">
       <div className="card-body p-4">
@@ -24,8 +48,20 @@ const FriendCard = ({ friend }) => {
           </span> */}
         </div>
 
-        <Link to={`/chat/${friend._id}`} className="btn btn-outline w-full">
+        {/* <Link to={`/chat/${friend._id}`} className="btn btn-outline w-full">
           Message
+        </Link> */}
+        <Link to={"/chatbox"}>
+        <button
+          className="btn btn-outline w-full"
+          onClick={() => {
+            console.log("Button clicked!");
+            console.log("Friend ID:", friend._id);
+            accessChat(friend._id);
+          }}
+        >
+          Start Chat
+        </button>
         </Link>
       </div>
     </div>

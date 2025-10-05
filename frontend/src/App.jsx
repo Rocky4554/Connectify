@@ -4,9 +4,9 @@ import { Toaster } from "react-hot-toast";
 import PageLoader from "./components/PageLoader.jsx";
 import useAuthUser from "./hooks/useAuthUser.js";
 import Layout from "./components/Layout.jsx";
+import UserProvider from "./components/UserProvider.jsx";
 import { useSelector } from "react-redux";
 import { selectTheme } from "./store/themeSlice";
-import { Link } from 'react-router';
 
 // Lazy load page components
 const HomePage = lazy(() => import("./pages/HomePage.jsx"));
@@ -17,6 +17,7 @@ const CallPage = lazy(() => import("./pages/CallPage.jsx"));
 const ChatPage = lazy(() => import("./pages/ChatPage.jsx"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage.jsx"));
 const Friends = lazy(() => import("./pages/friends.jsx"));
+const ChatBox = lazy(()=>import("./pages/Chatbox.jsx"));
 
 const App = () => {
   const { isLoading, authUser } = useAuthUser();
@@ -29,8 +30,9 @@ const App = () => {
 
   return (
     <div className="h-screen" data-theme={theme}>
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
+      <UserProvider>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
           <Route
             path="/"
             element={
@@ -115,9 +117,22 @@ const App = () => {
               )
             }
           />
-        </Routes>
-      </Suspense>
-      <Toaster />
+          <Route
+            path="/chatbox"
+            element={
+              isAuthenticated && isOnboarded ? (
+                <Layout showSidebar={true}>
+                  <ChatBox />
+                </Layout>
+              ) : (
+                <Navigate to={!isAuthenticated ? "/login" : "/onboarding"} />
+              )
+            }
+          />
+          </Routes>
+        </Suspense>
+        <Toaster />
+      </UserProvider>
     </div>
   );
 };

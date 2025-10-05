@@ -4,7 +4,7 @@
   "main": "src/api/index.js",
   "scripts": {
     "dev": "nodemon src/api/index.js",
-    "start": "node src/api/index.js"
+    "start": "nodemon src/api/index.js"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +19,7 @@
     "express": "^4.21.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.13.2",
+    "socket.io": "^4.8.1",
     "stream-chat": "^8.60.0"
   },
   "devDependencies": {

@@ -7,6 +7,8 @@ import {
   getOutgoingFriendReqs,
   getRecommendedUsers,
   sendFriendRequest,
+  getCurrentUser,
+  getAllUsers
 } from "../controllers/user.controller.js";
 
 const router = express.Router();
@@ -22,5 +24,7 @@ router.put("/friend-request/:id/accept", acceptFriendRequest);
 
 router.get("/friend-requests", getFriendRequests);
 router.get("/outgoing-friend-requests", getOutgoingFriendReqs);
+router.get("/me", protectRoute, getCurrentUser);
+router.get("/get-all", protectRoute, getAllUsers);
 
 export default router;
