@@ -31,7 +31,7 @@ Test the application using the following demo accounts:
 | Username | Email | Password |
 |----------|--------|----------|
 | batman | batmandark@gmail.com | darknight45 |
-| superman | clerk@gmail.com | superman@123 |
+| superman | manofSteel@gmail.com | superman@123 |
 
 > **Note**: These accounts are for testing only. Do not use them in production or share sensitive data.
 
